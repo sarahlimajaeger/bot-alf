@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALF bot - Alpha Insights</title>
+    <link rel="icon" type="image/png" href="/assets/img/icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+
+    <div id="app-container" class="">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="/assets/img/logo.png" alt="Logo da Alpha Insights" class="sidebar-logo">
+                <button class="hamburger-menu" id="hamburger-btn" aria-label="Toggle menu">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="#" id="nav-chat" class="nav-link active">
+                        <i data-feather="message-circle"></i>
+                        <span>Análises</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-upload" class="nav-link">
+                        <i data-feather="bar-chart-2"></i>
+                        <span>Dados</span>
+                    </a>
+                </li>
+                <li id="nav-admin-link" class="hidden">
+                    <a href="#" id="nav-admin" class="nav-link">
+                        <i data-feather="shield"></i>
+                        <span>Admin</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-docs" class="nav-link">
+                        <i data-feather="file-text"></i>
+                        <span>Documentação</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <a href="#" id="logout-btn" class="nav-link">
+                    <i data-feather="log-out"></i>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            
+            <div id="chat-panel" class="content-panel active">
+                <div class="chat-panel-inner">
+                    <header class="chat-header">
+                        <div class="bot-header-info">
+                            <img src="/assets/img/icon.png" alt="Avatar do Alf Bot" class="bot-avatar">
+                            <h3>ALF bot</h3>
+                        </div>
+                        <div class="status-indicator">
+                            <span class="dot"></span> Online
+                        </div>
+                    </header>
+                    <div id="chat-messages">
+                        <div class="message bot-message">
+                            <div class="message-bubble">
+                                <p>Olá! Sou o ALF, assistente de análise da Alpha Insights. Estou conectado à base de dados de vendas. O que você gostaria de saber?</p>
+                                <small>Exemplos de perguntas:</small>
+                                <ul>
+                                    <li>Qual foi a receita total de Março?</li>
+                                    <li>Produto mais vendido no último trimestre.</li>
+                                    <li>Comparativo de vendas entre Sudeste e Nordeste.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="chat-input-area">
+                        <input 
+                            type="text" 
+                            id="user-input" 
+                            placeholder="Digite sua pergunta..." 
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                        <button id="send-btn" aria-label="Enviar">
+                            <i data-feather="send"></i>
+                        </button>
+                    </footer>
+                </div>
+            </div>
+
+            <div id="upload-panel" class="content-panel hidden">
+                
+                <header class="chat-header">
+                    <h3>Gerenciamento de Planilhas</h3>
+                </header>
+                
+                <div class="upload-wrapper">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h4><i data-feather="upload-cloud"></i> Upload de Novas Planilhas</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Selecione a planilha (<code>.xls</code>, <code>.xlsx</code>, <code>.csv</code>) e informe o período de referência.</p>
+                            <div class="drop-zone" id="drop-zone">
+                                <div id="drop-zone-content">
+                                    <i data-feather="file-text"></i>
+                                    <p id="drop-zone-text">Arraste o arquivo aqui</p>
+                                    <small>ou</small>
+                                    <button id="browse-files-btn">Procure no seu computador</button>
+                                </div>
+                                <div id="preview-container" class="hidden">
+                                    <div id="preview-header">
+                                        <span id="preview-file-name"></span>
+                                        <button id="preview-remove-btn" aria-label="Remover arquivo"><i data-feather="x"></i></button>
+                                    </div>
+                                    <div id="preview-table-wrapper"></div>
+                                </div>
+                                <input type="file" id="file-input" accept=".xls,.xlsx,.csv" hidden>
+                            </div>
+                            <div class="upload-config">
+                                <div class="input-group">
+                                    <label for="mes-input">Mês (MM)</label>
+                                    <input type="text" id="mes-input" placeholder="ex: 05" autocomplete="off">
+                                </div>
+                                <div class="input-group">
+                                    <label for="ano-input">Ano (AAAA)</label>
+                                    <input type="text" id="ano-input" placeholder="ex: 2024" autocomplete="off">
+                                </div>
+                            </div>
+                            <div id="upload-status">
+                                <ul id="file-list"></ul>
+                                <div id="upload-feedback" class="hidden"></div>
+                                <button id="start-upload-btn" class="hidden">Iniciar Upload</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h4><i data-feather="download"></i> Baixar Planilhas da Base de Dados</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Selecione o período e o formato para baixar os dados.</p>
+                            <div class="download-config">
+                                <div class="input-group">
+                                    <label for="download-mes-input">Mês (MM)</label>
+                                    <input type="text" id="download-mes-input" placeholder="ex: 05" autocomplete="off">
+                                </div>
+                                <div class="input-group">
+                                    <label for="download-ano-input">Ano (AAAA)</label>
+                                    <input type="text" id="download-ano-input" placeholder="ex: 2024" autocomplete="off">
+                                </div>
+                                <div class="input-group">
+                                    <label for="download-formato">Formato</label>
+                                    <select id="download-formato">
+                                        <option value="csv">CSV</option>
+                                        <option value="xlsx">XLSX</option>
+                                    </select>
+                                </div>
+                                <button id="download-btn">Baixar Planilha</button>
+                            </div>
+                            <div id="download-feedback" class="hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="docs-panel" class="content-panel hidden">
+                <header class="chat-header">
+                    <h3>Documentação do ALF bot</h3>
+                </header>
+                
+                <style>
+                    .doc-content {
+                        max-width: 900px;
+                        margin: 0 auto;
+                        padding: 2rem 2.5rem;
+                        color: var(--text-secondary);
+                        line-height: 1.7;
+                    }
+                    .doc-content h2 {
+                        color: var(--text-primary);
+                        border-bottom: 1px solid var(--border-color);
+                        padding-bottom: 0.5rem;
+                        margin-top: 1.5rem;
+                        margin-bottom: 1rem;
+                    }
+                    .doc-content h3 {
+                        color: var(--text-primary);
+                        margin-top: 1rem;
+                        margin-bottom: 0.5rem;
+                    }
+                    .doc-content code {
+                        background-color: var(--content-bg);
+                        padding: 3px 6px;
+                        border-radius: var(--border-radius-sm);
+                        font-family: monospace;
+                        color: var(--text-primary);
+                    }
+                    .doc-content ul {
+                        padding-left: 20px;
+                        margin-bottom: 1rem;
+                    }
+                </style>
+
+                <div class="doc-content">
+                    <h2>Bem-vindo ao ALF bot!</h2>
+                    <p>
+                        O ALF é um projeto educacional para aprendizagem. Ele combina um backend Node.js (Express) com um frontend (HTML/CSS/JS) e uma IA (Google Gemini) para criar um assistente de análise de dados de vendas.
+                    </p>
+                    <p>
+                        O principal objetivo educacional deste projeto é usar a API do Gemini para criar um assistente com contexto que consiga fazer análises de forma satisfatória. Além disso, ele demonstra a separação de privilégios usando sessões de servidor.
+                    </p>
+
+                    <h2>O Conceito: Dois Modos de Usuário</h2>
+                    <p>O sistema possui dois tipos de login que alteram completamente como o servidor armazena e lê os dados:</p>
+                    
+                    <h3>1. Modo Usuário</h3>
+                    <ul>
+                        <li><strong>Login:</strong> <code>102030</code> / <code>alpha123</code></li>
+                        <li><strong>O que acontece:</strong> Este modo foi projetado para ser 100% temporário e seguro.</li>
+                        <li><strong>Ao Logar:</strong> O servidor faz uma <strong>cópia</strong> de todos os arquivos de dados permanentes e os salva <strong>dentro da sua sessão</strong> na memória do servidor.</li>
+                        <li><strong>Durante o Uso:</strong> Todas as suas análises no chat e qualquer upload ou substituição de arquivo na aba "Dados" afetam <em>apenas</em> essa cópia temporária. Os dados reais nunca são tocados.</li>
+                        <li><strong>Ao Sair:</strong> Quando você clica em "Sair" ou fecha o navegador, sua sessão e todas as suas modificações são <strong>permanentemente destruídas</strong>. Ao logar novamente, uma nova cópia limpa é criada.</li>
+                    </ul>
+
+                    <h3>2. Modo Administrador</h3>
+                    <ul>
+                        <li><strong>O que acontece:</strong> Este é o modo "persistente", com acesso direto ao "banco de dados" de arquivos do servidor.</li>
+                        <li><strong>Ao Logar:</strong> O servidor <strong>não</strong> cria uma cópia. Suas análises no chat leem diretamente dos arquivos em <code>data_persistent/</code>.</li>
+                        <li><strong>Durante o Uso:</strong> Qualquer upload ou substituição na aba "Dados" <strong>salva o arquivo permanentemente no disco</strong>, alterando a "fonte de dados verdadeira" para todos os futuros usuários.</li>
+                        <li><strong>Painel "Admin":</strong> O admin tem acesso a este painel especial para ver e excluir os arquivos permanentes do servidor.</li>
+                    </ul>
+
+                    <h2>Observações</h2>
+                    <p>Algumas observações são importantes ressaltar:</p>
+                    <ul>
+                        <li>Se você fizer uma pergunta sem um ano (ex: "vendas no último trimestre"), o bot foi instruído a assumir que você está falando de 2024 e irá te avisar sobre isso.</li>
+                        <li>É possível fazer upload de novas planilhas e o download de planilhas existentes. Caso durante o upload a planilha já exista, é solicitado que ela substitua a já existente.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="admin-panel" class="content-panel hidden">
+                <header class="chat-header">
+                    <h3>Painel de Administrador</h3>
+                </header>
+                
+                <div class="upload-wrapper">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h4><i data-feather="database"></i> Planilhas Persistentes</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                Estes são os arquivos reais salvos no servidor (<code>data_persistent/</code>).
+                                Uploads feitos no painel "Dados" (como Admin) são salvos aqui.
+                            </p>
+                            
+                            <div id="admin-feedback" class="hidden"></div>
+                            
+                            <div class="admin-file-list-wrapper">
+                                <table id="admin-file-list">
+                                    <thead>
+                                        <tr>
+                                            <th>Arquivo</th>
+                                            <th>Ação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-file-list-body">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script src="/assets/app.js?v=1.7"></script> </body>
+</html>

@@ -1,0 +1,144 @@
+/* Importação da fonte (Inter) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ================================================
+--- PALETA DE CORES "ARREDONDADA E SUAVE" (DARK MODE) ---
+================================================
+*/
+:root {
+    /* Paleta Dark Mode (Séria, mas com mais suavidade) */
+    --primary-color: #4A5568;      /* Azul suave e moderno */
+    --primary-light: rgba(76, 125, 255, 0.2); /* Para hovers sutis */
+    
+    --sidebar-bg: #333333;      /* Fundo da barra lateral (Quase preto, azulado mais suave) */
+    --content-bg: #1B1C1D;      /* Fundo principal (Chat, área de upload) - Mais suave */
+    --panel-bg: #333333;        /* Fundo dos painéis (Login, Headers, Input, Cards) */
+    
+    --text-primary: #F7FAFC;    /* Texto principal (Branco muito suave) */
+    --text-secondary: #A0AEC0;  /* Texto secundário (Cinza médio) */
+    --text-on-dark: #FFFFFF;    /* Texto nos links da sidebar */
+    
+    --border-color: #3e4146;    /* Cor da borda (Cinza escuro suave) */
+    
+    --error-color: #FC8181;     /* Vermelho suave para legibilidade */
+
+    /* Configs de UI */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --border-radius-sm: 8px;   /* Pequenos elementos */
+    --border-radius-md: 16px;  /* Botões, inputs */
+    --border-radius-lg: 24px;  /* Cards, bolhas de chat */
+    --shadow-sm: 0 4px 8px rgba(0,0,0,0.1);    /* Sombras mais espalhadas */
+    --shadow-md: 0 8px 16px rgba(0,0,0,0.2);
+    --shadow-lg: 0 12px 24px rgba(0,0,0,0.3);
+}
+
+/* Reset Básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--panel-bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- TELA DE LOGIN --- */
+#login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: var(--panel-bg);
+}
+
+.login-card {
+    background-color: var(--content-bg);
+    padding: 2.5rem;
+    border-radius: var(--border-radius-lg); /* AQUI: Mais arredondado */
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-card .logo {
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+}
+.login-card .login-logo {
+    height: 170px; 
+    object-fit: contain; 
+    width: auto; 
+    margin: 0 auto; 
+    display: block; 
+}
+.login-card p {
+    margin-bottom: 2rem;
+    color: var(--text-secondary);
+    font-size: 1.125rem; 
+    line-height: 1.4;
+    text-align: center; /* Centraliza a frase */
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 1.25rem; /* Valor consistente para o espaçamento entre os grupos de input */
+}
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+.input-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md); /* AQUI: Mais arredondado */
+    font-size: 1rem;
+    font-family: var(--font-family);
+    background-color: var(--panel-bg);
+    color: var(--text-primary);
+}
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-light); /* Sombra suave */
+}
+
+#login-btn {
+    margin-top: 1.25rem; /* <--- ADICIONE ESTA LINHA: Mesma margem superior para harmonizar */
+    width: 100%;
+    padding: 0.875rem;
+    border: none;
+    border-radius: var(--border-radius-md);
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+#login-btn:hover {
+    background-color: #35435c; /* Azul um pouco mais escuro no hover */
+    box-shadow: var(--shadow-md);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 1rem;
+}

@@ -1,0 +1,14 @@
+# Dependências do Node.js
+node_modules/
+
+# Arquivo de variáveis de ambiente (SECRETO)
+.env
+
+# Pastas de dados de execução e sessão
+sessions/
+data_persistent/
+
+# (Opcional) Arquivos de log comuns do Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

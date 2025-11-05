@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-AR-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALF bot - Login</title>
+    <link rel="icon" type="image/png" href="/assets/img/icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/login.css">
+</head>
+<body>
+
+    <div id="login-container" autocomplete="off">
+        <div class="login-card" autocomplete="off">
+            <div class="logo">
+                <img src="/assets/img/logo.png" alt="Logo da Alpha Insights" class="login-logo">
+            </div>
+            <p>Chega de análises Beta.<br>Tenha resultados <b>Alpha.</b></p>
+
+            <div class="input-group">
+                <label for="matricula">Matrícula</label>
+                <input 
+                    type="text" 
+                    id="matricula" 
+                    placeholder="102030"
+                    autocomplete="off"
+                    inputmode="numeric"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input 
+                    type="password" 
+                    id="senha" 
+                    placeholder="alpha123"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <button id="login-btn">Entrar</button>
+
+            <div id="login-error" class="error-message hidden">
+                Matrícula ou senha inválida.
+            </div>
+        </div>
+    </div>
+    
+    <script src="/assets/login.js"></script>
+
+</body>
+</html>
